@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drupal-coder — поддержка сайтов на Drupal</title>
+  <meta name="description" content="Учебный проект: сайт поддержки и доработки сайтов на Drupal.">
+  <meta name="theme-color" content="#0d0e1a">
+  <link rel="icon" href="img/drupal-coder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- Шапка -->
+  <header class="site-header" id="header">
+    <div class="container header__inner">
+      <a class="header__logo" href="#top" aria-label="Drupal-coder — на главную">
+        <img src="img/drupal-coder.svg" alt="Drupal-coder" width="160" height="32">
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основное меню">
+        <ul class="nav__list">
+          <li class="nav__item nav__item--has-children">
+            <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="dropdown-admin">
+              Администрирование
+              <svg class="nav__caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false">
+                <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </button>
+            <ul class="nav__dropdown" id="dropdown-admin">
+              <li><a class="nav__dropdown-link" href="#support">Миграция</a></li>
+              <li><a class="nav__dropdown-link" href="#support">Резервное копирование</a></li>
+              <li><a class="nav__dropdown-link" href="#support">Аудит безопасности</a></li>
+              <li><a class="nav__dropdown-link" href="#support">Оптимизация скорости</a></li>
+              <li><a class="nav__dropdown-link" href="#support">Переезд на HTTPS</a></li>
+            </ul>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link is-active" href="#tariffs">Тарифы</a>
+          </li>
+          <li class="nav__item nav__item--has-children">
+            <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="dropdown-about">
+              О нас
+              <svg class="nav__caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false">
+                <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </button>
+            <ul class="nav__dropdown" id="dropdown-about">
+              <li><a class="nav__dropdown-link" href="#team">Команда</a></li>
+              <li><a class="nav__dropdown-link" href="#support">DrupalGive</a></li>
+              <li><a class="nav__dropdown-link" href="#cases">Блог</a></li>
+              <li><a class="nav__dropdown-link" href="#competencies">Курсы Drupal</a></li>
+            </ul>
+          </li>
+          <li class="nav__item"><a class="nav__link" href="#cases">Наши работы</a></li>
+          <li class="nav__item"><a class="nav__link" href="#reviews">Отзывы</a></li>
+          <li class="nav__item"><a class="nav__link" href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <a class="header__phone" href="tel:88002222673">8&nbsp;800&nbsp;222&#8209;26&#8209;73</a>
+
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-menu" id="mobile-menu" inert>
+    <nav class="mobile-menu__nav" aria-label="Мобильное меню">
+      <ul class="mnav">
+        <li class="mnav__item mnav__item--has-children">
+          <button class="mnav__link mnav__toggle" type="button" aria-expanded="false">
+            Администрирование
+            <svg class="mnav__caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false">
+              <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+          <ul class="mnav__sub">
+            <li><a class="mnav__sublink" href="#support">Миграция</a></li>
+            <li><a class="mnav__sublink" href="#support">Резервное копирование</a></li>
+            <li><a class="mnav__sublink" href="#support">Аудит безопасности</a></li>
+            <li><a class="mnav__sublink" href="#support">Оптимизация скорости</a></li>
+            <li><a class="mnav__sublink" href="#support">Переезд на HTTPS</a></li>
+          </ul>
+        </li>
+        <li class="mnav__item"><a class="mnav__link" href="#tariffs">Тарифы</a></li>
+        <li class="mnav__item mnav__item--has-children">
+          <button class="mnav__link mnav__toggle" type="button" aria-expanded="false">
+            О нас
+            <svg class="mnav__caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false">
+              <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+          <ul class="mnav__sub">
+            <li><a class="mnav__sublink" href="#team">Команда</a></li>
+            <li><a class="mnav__sublink" href="#support">DrupalGive</a></li>
+            <li><a class="mnav__sublink" href="#cases">Блог</a></li>
+            <li><a class="mnav__sublink" href="#competencies">Курсы Drupal</a></li>
+          </ul>
+        </li>
+        <li class="mnav__item"><a class="mnav__link" href="#cases">Наши работы</a></li>
+        <li class="mnav__item"><a class="mnav__link" href="#reviews">Отзывы</a></li>
+        <li class="mnav__item"><a class="mnav__link" href="#contacts">Контакты</a></li>
+      </ul>
+      <div class="mobile-menu__bottom">
+        <a class="mobile-menu__phone" href="tel:88002222673">8&nbsp;800&nbsp;222&#8209;26&#8209;73</a>
+        <p class="mobile-menu__lang">RU <span class="mobile-menu__lang-muted">EN</span></p>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- Первый экран -->
+    <section class="hero" id="top">
+      <div class="hero__media" aria-hidden="true">
+        <video class="hero__video" muted loop playsinline preload="metadata" aria-hidden="true">
+          <source src="video/video.mp4" type="video/mp4">
+        </video>
+        <div class="hero__overlay"></div>
+        <img class="hero__mark" src="img/drupal-d.svg" alt="" width="700" height="520">
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Поддержка и разработка</p>
+          <h1 class="hero__title">Сайты на Drupal</h1>
+          <p class="hero__lead">
+            Помогаем с обновлением, доработками и поддержкой сайтов на Drupal.
+            Работаем по договору и отвечаем на задачи в рабочее время.
+          </p>
+          <a class="btn btn--outline hero__btn" href="#tariffs">Выбрать тариф</a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat">
+            <p class="stat__value">10+ <span class="stat__small">лет</span></p>
+            <p class="stat__label">опыта с Drupal</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">24/7</p>
+            <p class="stat__label">мониторинг сайтов</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">200+</p>
+            <p class="stat__label">проектов на поддержке</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">35<span class="stat__small"> мин</span></p>
+            <p class="stat__label">среднее время реакции</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Компетенции -->
+    <section class="competencies section" id="competencies">
+      <div class="container">
+        <h2 class="section__title">Что мы умеем</h2>
+        <p class="section__lead">Основные задачи, которые берём на себя.</p>
+
+        <div class="competencies__grid">
+          <article class="competency">
+            <div class="competency__icon-wrap">
+              <img class="competency__icon" src="img/competency-1.svg" alt="" width="70" height="70" loading="lazy">
+            </div>
+            <h3 class="competency__title">Разработка модулей</h3>
+            <p class="competency__text">Делаем нужные функции под задачи проекта.</p>
+          </article>
+
+          <article class="competency">
+            <div class="competency__icon-wrap">
+              <img class="competency__icon" src="img/competency-2.svg" alt="" width="70" height="70" loading="lazy">
+            </div>
+            <h3 class="competency__title">Настройка Drupal</h3>
+            <p class="competency__text">Подключаем и настраиваем модули.</p>
+          </article>
+
+          <article class="competency">
+            <div class="competency__icon-wrap">
+              <img class="competency__icon" src="img/competency-3.svg" alt="" width="70" height="70" loading="lazy">
+            </div>
+            <h3 class="competency__title">Интеграции</h3>
+            <p class="competency__text">Подключаем CRM, оплату и другие сервисы.</p>
+          </article>
+
+          <article class="competency">
+            <div class="competency__icon-wrap">
+              <img class="competency__icon" src="img/competency-4.svg" alt="" width="70" height="70" loading="lazy">
+            </div>
+            <h3 class="competency__title">Доработки</h3>
+            <p class="competency__text">Улучшаем сайт и добавляем новые блоки.</p>
+          </article>
+
+          <article class="competency">
+            <div class="competency__icon-wrap">
+              <img class="competency__icon" src="img/competency-5.svg" alt="" width="70" height="70" loading="lazy">
+            </div>
+            <h3 class="competency__title">Оптимизация</h3>
+            <p class="competency__text">Ускоряем загрузку страниц.</p>
+          </article>
+
+          <article class="competency">
+            <div class="competency__icon-wrap">
+              <img class="competency__icon" src="img/competency-6.svg" alt="" width="70" height="70" loading="lazy">
+            </div>
+            <h3 class="competency__title">Адаптивная вёрстка</h3>
+            <p class="competency__text">Сайт удобно выглядит на телефоне и ПК.</p>
+          </article>
+
+          <article class="competency">
+            <div class="competency__icon-wrap">
+              <img class="competency__icon" src="img/competency-7.svg" alt="" width="70" height="70" loading="lazy">
+            </div>
+            <h3 class="competency__title">SEO-настройки</h3>
+            <p class="competency__text">Помогаем с базовой технической оптимизацией.</p>
+          </article>
+
+          <article class="competency">
+            <div class="competency__icon-wrap">
+              <img class="competency__icon" src="img/competency-8.svg" alt="" width="70" height="70" loading="lazy">
+            </div>
+            <h3 class="competency__title">Поддержка</h3>
+            <p class="competency__text">Отвечаем на вопросы и решаем проблемы.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Поддержка -->
+    <section class="support section" id="support">
+      <div class="container">
+        <h2 class="section__title section__title--center">Как мы работаем</h2>
+
+        <div class="support__grid">
+          <article class="support-card">
+            <span class="support-card__num">01.</span>
+            <h3 class="support-card__title">Ставим задачу</h3>
+            <p class="support-card__text">Принимаем задачу по почте, в чате или через систему задач.</p>
+            <img class="support-card__icon" src="img/support1.svg" alt="" width="72" height="72" loading="lazy">
+          </article>
+
+          <article class="support-card">
+            <span class="support-card__num">02.</span>
+            <h3 class="support-card__title">Оцениваем время</h3>
+            <p class="support-card__text">Согласовываем сроки и объём работы.</p>
+            <img class="support-card__icon" src="img/support2.svg" alt="" width="72" height="72" loading="lazy">
+          </article>
+
+          <article class="support-card">
+            <span class="support-card__num">03.</span>
+            <h3 class="support-card__title">Договор и доступы</h3>
+            <p class="support-card__text">Заключаем договор и получаем доступы к сайту.</p>
+            <img class="support-card__icon" src="img/support3.svg" alt="" width="72" height="72" loading="lazy">
+          </article>
+
+          <article class="support-card">
+            <span class="support-card__num">04.</span>
+            <h3 class="support-card__title">Выполняем работу</h3>
+            <p class="support-card__text">Вносим изменения и проверяем результат.</p>
+            <img class="support-card__icon" src="img/support4.svg" alt="" width="72" height="72" loading="lazy">
+          </article>
+
+          <article class="support-card">
+            <span class="support-card__num">05.</span>
+            <h3 class="support-card__title">Удобный формат</h3>
+            <p class="support-card__text">Можно писать в удобный мессенджер или на почту.</p>
+            <img class="support-card__icon" src="img/support5.svg" alt="" width="72" height="72" loading="lazy">
+          </article>
+
+          <article class="support-card">
+            <span class="support-card__num">06.</span>
+            <h3 class="support-card__title">Отчётность</h3>
+            <p class="support-card__text">Показываем, что было сделано и сколько времени ушло.</p>
+            <img class="support-card__icon" src="img/support6.svg" alt="" width="72" height="72" loading="lazy">
+          </article>
+
+          <article class="support-card">
+            <span class="support-card__num">07.</span>
+            <h3 class="support-card__title">Ответственный подход</h3>
+            <p class="support-card__text">Не бросаем задачи и держим связь с клиентом.</p>
+            <img class="support-card__icon" src="img/support7.svg" alt="" width="72" height="72" loading="lazy">
+          </article>
+
+          <article class="support-card">
+            <span class="support-card__num">08.</span>
+            <h3 class="support-card__title">Понятные документы</h3>
+            <p class="support-card__text">Работаем по договору, есть акты и документы.</p>
+            <img class="support-card__icon" src="img/support8.svg" alt="" width="72" height="72" loading="lazy">
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Экспертиза -->
+    <section class="expertise">
+      <div class="container expertise__inner">
+        <div class="expertise__media">
+          <img class="expertise__image" src="img/laptop.png" alt="Ноутбук с примером интерфейса" width="660" height="522" loading="lazy">
+        </div>
+
+        <div class="expertise__content">
+          <p class="section__eyebrow section__eyebrow--light">Почему мы</p>
+          <h2 class="section__title section__title--light">Надёжная поддержка Drupal</h2>
+          <p class="expertise__text">
+            Мы работаем с Drupal и понимаем, как устроены типовые сайты: новости, каталоги,
+            формы, личные кабинеты. Помогаем поддерживать сайт в порядке и спокойно вносить изменения.
+          </p>
+          <ul class="expertise__list">
+            <li class="expertise__item">
+              <span class="expertise__item-title">Опытная команда</span>
+              <span class="expertise__item-text">Знаем Drupal и не боимся нестандартных задач.</span>
+            </li>
+            <li class="expertise__item">
+              <span class="expertise__item-title">Понятный процесс</span>
+              <span class="expertise__item-text">Согласовываем задачу, делаем, показываем результат.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Тарифы -->
+    <section class="tariffs section" id="tariffs">
+      <div class="container">
+        <h2 class="section__title section__title--center">Тарифы</h2>
+        <p class="section__lead section__lead--center">Выберите подходящий вариант поддержки.</p>
+
+        <div class="tariffs__grid">
+          <article class="tariff">
+            <div class="tariff__head">
+              <p class="tariff__name">Стартовый</p>
+              <p class="tariff__price">5 000 <span class="tariff__currency">₽</span></p>
+              <p class="tariff__period">в месяц</p>
+            </div>
+            <ul class="tariff__list">
+              <li>Консультации по Drupal</li>
+              <li>Мелкие правки на сайте</li>
+              <li>Обновления по запросу</li>
+              <li>Ответ в рабочее время</li>
+            </ul>
+            <a class="btn btn--outline btn--full" href="#contacts">Оставить заявку</a>
+          </article>
+
+          <article class="tariff tariff--featured">
+            <div class="tariff__badge">Популярный</div>
+            <div class="tariff__head">
+              <p class="tariff__name">Бизнес</p>
+              <p class="tariff__price">15 000 <span class="tariff__currency">₽</span></p>
+              <p class="tariff__period">в месяц</p>
+            </div>
+            <ul class="tariff__list">
+              <li>До 15 часов задач в месяц</li>
+              <li>Обновления и доработки</li>
+              <li>Контроль безопасности</li>
+              <li>Приоритетная поддержка</li>
+            </ul>
+            <a class="btn btn--primary btn--full" href="#contacts">Оставить заявку</a>
+          </article>
+
+          <article class="tariff">
+            <div class="tariff__head">
+              <p class="tariff__name">VIP</p>
+              <p class="tariff__price">30 000 <span class="tariff__currency">₽</span></p>
+              <p class="tariff__period">в месяц</p>
+            </div>
+            <ul class="tariff__list">
+              <li>До 40 часов задач в месяц</li>
+              <li>Срочные доработки</li>
+              <li>Мониторинг и резервные копии</li>
+              <li>Связь в удобном мессенджере</li>
+            </ul>
+            <a class="btn btn--outline btn--full" href="#contacts">Оставить заявку</a>
+          </article>
+        </div>
+
+        <p class="tariffs__note">
+          Нужен индивидуальный план?
+          <a class="tariffs__note-link" href="#contacts">Напишите нам</a> — подберём вариант под ваш проект.
+        </p>
+      </div>
+    </section>
+
+    <!-- Разработчики -->
+    <section class="developers section section--tint">
+      <div class="container developers__inner">
+        <div class="developers__content">
+          <p class="section__eyebrow">Команда</p>
+          <h2 class="section__title section__title--narrow">Нам доверяют разработку и поддержку</h2>
+          <p class="section__lead">
+            Мы помогаем клиентам развивать сайты на Drupal: исправляем ошибки, добавляем функции и следим за стабильностью.
+          </p>
+
+          <div class="developers__features">
+            <div class="dev-feature">
+              <img class="dev-feature__icon" src="img/competency-20.svg" alt="" width="56" height="56" loading="lazy">
+              <p class="dev-feature__text">Работаем аккуратно и по договорённости.</p>
+            </div>
+            <div class="dev-feature">
+              <img class="dev-feature__icon" src="img/competency-21.svg" alt="" width="56" height="56" loading="lazy">
+              <p class="dev-feature__text">Объясняем решения простым языком.</p>
+            </div>
+            <div class="dev-feature">
+              <img class="dev-feature__icon" src="img/competency-22.svg" alt="" width="56" height="56" loading="lazy">
+              <p class="dev-feature__text">Помогаем проекту расти и развиваться.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="developers__media" aria-hidden="true">
+          <div class="developers__collage">
+            <div class="developers__panel developers__panel--a"></div>
+            <div class="developers__panel developers__panel--b"></div>
+            <div class="developers__badge">
+              <img src="img/drupal-coder.svg" alt="" width="150" height="30" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Команда -->
+    <section class="team section" id="team">
+      <div class="container">
+        <h2 class="section__title section__title--center">Команда</h2>
+        <p class="section__lead section__lead--center">Небольшая команда, которая ведёт проекты.</p>
+
+        <div class="team__grid">
+          <article class="member">
+            <div class="member__photo-wrap">
+              <img class="member__photo" src="img/IMG_2472_0.jpg" alt="Алексей, руководитель проектов" width="280" height="280" loading="lazy">
+            </div>
+            <h3 class="member__name">Алексей</h3>
+            <p class="member__role">руководитель проектов</p>
+          </article>
+
+          <article class="member">
+            <div class="member__photo-wrap">
+              <img class="member__photo" src="img/IMG_2539_0.jpg" alt="Марина, менеджер" width="280" height="280" loading="lazy">
+            </div>
+            <h3 class="member__name">Марина</h3>
+            <p class="member__role">менеджер по работе с клиентами</p>
+          </article>
+
+          <article class="member">
+            <div class="member__photo-wrap">
+              <img class="member__photo" src="img/IMG_2474_1.jpg" alt="Дмитрий, Drupal-разработчик" width="280" height="280" loading="lazy">
+            </div>
+            <h3 class="member__name">Дмитрий</h3>
+            <p class="member__role">Drupal-разработчик</p>
+          </article>
+
+          <article class="member">
+            <div class="member__photo-wrap">
+              <img class="member__photo" src="img/IMG_2522_0.jpg" alt="Ирина, frontend-разработчик" width="280" height="280" loading="lazy">
+            </div>
+            <h3 class="member__name">Ирина</h3>
+            <p class="member__role">frontend-разработчик</p>
+          </article>
+
+          <article class="member">
+            <div class="member__photo-wrap">
+              <img class="member__photo" src="img/IMG_9971_16.jpg" alt="Сергей, DevOps-инженер" width="280" height="280" loading="lazy">
+            </div>
+            <h3 class="member__name">Сергей</h3>
+            <p class="member__role">DevOps-инженер</p>
+          </article>
+
+          <article class="member">
+            <div class="member__photo-wrap">
+              <div class="member__photo member__photo--placeholder" aria-hidden="true">
+                <span>ЕК</span>
+              </div>
+            </div>
+            <h3 class="member__name">Екатерина</h3>
+            <p class="member__role">тестировщик</p>
+          </article>
+        </div>
+
+        <div class="team__cta">
+          <a class="btn btn--outline-dark" href="#contacts">Связаться с нами</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Кейсы -->
+    <section class="cases section section--tint" id="cases">
+      <div class="container">
+        <h2 class="section__title section__title--center">Примеры работ</h2>
+
+        <div class="cases__grid">
+          <article class="case case--wide case--image case--image-a">
+            <a class="case__link" href="#contacts">
+              <div class="case__overlay"></div>
+              <div class="case__content">
+                <p class="case__tag">Интернет-магазин</p>
+                <h3 class="case__title">Обновили каталог и ускорили сайт</h3>
+                <p class="case__text">Сделали удобнее карточки товаров и улучшили скорость загрузки.</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="case">
+            <a class="case__link case__link--plain" href="#contacts">
+              <p class="case__tag case__tag--dark">Корпоративный сайт</p>
+              <h3 class="case__title case__title--dark">Перенос сайта на новую версию Drupal</h3>
+              <p class="case__meta">срок: 2 месяца</p>
+            </a>
+          </article>
+
+          <article class="case">
+            <a class="case__link case__link--plain" href="#contacts">
+              <p class="case__tag case__tag--dark">Поддержка</p>
+              <h3 class="case__title case__title--dark">Ежемесячная поддержка сайта компании</h3>
+              <p class="case__meta">постоянное сопровождение</p>
+            </a>
+          </article>
+
+          <article class="case case--wide case--image case--image-b">
+            <a class="case__link" href="#contacts">
+              <div class="case__overlay"></div>
+              <div class="case__content">
+                <p class="case__tag">СМИ</p>
+                <h3 class="case__title">Доработка новостного портала</h3>
+                <p class="case__text">Добавили новые разделы и упростили работу редакции.</p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="reviews section" id="reviews">
+      <div class="container">
+        <h2 class="section__title section__title--center">Отзывы</h2>
+
+        <div class="reviews__shell">
+          <div class="reviews__viewport">
+            <div class="reviews__track" id="reviewsTrack">
+              <article class="review">
+                <div class="review__logo">
+                  <img src="img/logo_0.png" alt="Ciel parfum" width="180" height="60" loading="lazy">
+                </div>
+                <p class="review__text">
+                  Обратились за поддержкой сайта на Drupal. Команда быстро разобралась в задачах,
+                  помогла с обновлениями и исправила ошибки. Общение было понятным и спокойным.
+                </p>
+                <p class="review__author">Ciel parfum, менеджер проекта</p>
+              </article>
+
+              <article class="review">
+                <div class="review__logo">
+                  <img src="img/logo.png" alt="Personal Writer" width="180" height="60" loading="lazy">
+                </div>
+                <p class="review__text">
+                  Нужно было доработать личный кабинет и формы на сайте. Всё сделали в срок,
+                  показали результат и объяснили, как пользоваться новыми функциями.
+                </p>
+                <p class="review__author">Personal Writer, администратор сайта</p>
+              </article>
+
+              <article class="review">
+                <div class="review__logo">
+                  <img src="img/cableman_ru.png" alt="Кабельщик" width="180" height="60" loading="lazy">
+                </div>
+                <p class="review__text">
+                  Заказывали поддержку интернет-магазина. Ребята помогают с мелкими правками,
+                  следят за сайтом и быстро отвечают на вопросы.
+                </p>
+                <p class="review__author">Кабельщик, представитель компании</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="reviews__controls">
+            <button class="reviews__arrow" id="reviewPrev" type="button" aria-label="Предыдущий отзыв">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+            </button>
+            <p class="reviews__counter">
+              <span class="reviews__current" id="reviewCurrent">01</span>
+              <span class="reviews__sep">/</span>
+              <span class="reviews__total" id="reviewTotal">03</span>
+            </p>
+            <button class="reviews__arrow" id="reviewNext" type="button" aria-label="Следующий отзыв">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Клиенты -->
+    <section class="clients section section--tint" id="clients">
+      <div class="container">
+        <h2 class="section__title section__title--center">С нами работают</h2>
+        <p class="section__lead section__lead--center">Компании, которым мы помогали с сайтами.</p>
+
+        <div class="clients__grid">
+          <div class="client">
+            <img class="client__logo" src="img/logo-estee.png" alt="Estée" width="160" height="70" loading="lazy">
+          </div>
+          <div class="client">
+            <img class="client__logo" src="img/logo_0.png" alt="Ciel parfum" width="160" height="70" loading="lazy">
+          </div>
+          <div class="client">
+            <img class="client__logo" src="img/logo.png" alt="Personal Writer" width="160" height="70" loading="lazy">
+          </div>
+          <div class="client">
+            <img class="client__logo" src="img/logo_2.png" alt="Serebro" width="160" height="70" loading="lazy">
+          </div>
+          <div class="client">
+            <img class="client__logo" src="img/farbors_ru.jpg" alt="Farbors" width="160" height="70" loading="lazy">
+          </div>
+          <div class="client">
+            <img class="client__logo" src="img/nashagazeta_ch.png" alt="Наша газета" width="160" height="70" loading="lazy">
+          </div>
+          <div class="client">
+            <img class="client__logo" src="img/lpcma_rus_v4.jpg" alt="LPCMA" width="160" height="70" loading="lazy">
+          </div>
+          <div class="client">
+            <img class="client__logo" src="img/cableman_ru.png" alt="Кабельщик" width="160" height="70" loading="lazy">
+          </div>
+          <div class="client">
+            <div class="client__text-logo">Агро<span>хэлп</span></div>
+          </div>
+          <div class="client">
+            <div class="client__text-logo client__text-logo--small">Gastronom.<span>wine</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq section" id="faq">
+      <div class="container faq__inner">
+        <div class="faq__intro">
+          <p class="section__eyebrow">FAQ</p>
+          <h2 class="section__title">Частые вопросы</h2>
+          <p class="section__lead">Короткие ответы о том, как мы работаем.</p>
+        </div>
+
+        <div class="faq__list">
+          <section class="faq__item is-open">
+            <h3 class="faq__heading">
+              <button class="faq__question" type="button" aria-expanded="true" aria-controls="faq-1" id="faq-q1">
+                <span class="faq__question-text">Что нужно для начала работы?</span>
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-1" aria-labelledby="faq-q1">
+              <div class="faq__answer-inner">
+                <p>Нужно описать задачу и дать доступ к сайту. После этого мы обсудим объём работы и сроки.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-q2">
+                <span class="faq__question-text">Можно ли заказать одну небольшую задачу?</span>
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-2" aria-labelledby="faq-q2">
+              <div class="faq__answer-inner">
+                <p>Да. Можно начать с одной задачи, а потом перейти на постоянную поддержку.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-q3">
+                <span class="faq__question-text">Сколько времени занимает ответ?</span>
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-3" aria-labelledby="faq-q3">
+              <div class="faq__answer-inner">
+                <p>Обычно отвечаем в рабочее время в течение нескольких часов. Срочные вопросы обсуждаем отдельно.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-q4">
+                <span class="faq__question-text">Работаете ли вы по договору?</span>
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-4" aria-labelledby="faq-q4">
+              <div class="faq__answer-inner">
+                <p>Да, мы работаем по договору. При необходимости предоставляем закрывающие документы.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-q5">
+                <span class="faq__question-text">Вы работаете только с Drupal?</span>
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-5" aria-labelledby="faq-q5">
+              <div class="faq__answer-inner">
+                <p>В основном да. Мы специализируемся на Drupal, поэтому лучше понимаем такие проекты.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Форма -->
+    <section class="cta" id="contacts">
+      <div class="container cta__inner">
+        <div class="cta__content">
+          <p class="section__eyebrow section__eyebrow--light">Контакты</p>
+          <h2 class="section__title section__title--light">Оставьте заявку</h2>
+          <p class="cta__text">
+            Напишите, какая задача у вас есть. Мы ответим и подскажем, как можем помочь.
+          </p>
+
+          <div class="cta__contacts">
+            <a class="cta__contact" href="tel:88002222673">
+              <span class="cta__contact-label">Телефон</span>
+              <span class="cta__contact-value">8&nbsp;800&nbsp;222&#8209;26&#8209;73</span>
+            </a>
+            <a class="cta__contact" href="mailto:info@drupal-coder.ru">
+              <span class="cta__contact-label">Почта</span>
+              <span class="cta__contact-value">info@drupal-coder.ru</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="cta__form-wrap">
+          <form class="form" id="supportForm" action="#" method="post" novalidate>
+            <div class="form__field">
+              <label class="form__label" for="field-name">Имя</label>
+              <input class="form__input" id="field-name" name="name" type="text" autocomplete="name" placeholder="Ваше имя" required>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="field-phone">Телефон</label>
+              <input class="form__input" id="field-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 999-99-99" required>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="field-email">E-mail</label>
+              <input class="form__input" id="field-email" name="email" type="email" autocomplete="email" placeholder="name@example.ru" required>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="field-comment">Комментарий</label>
+              <textarea class="form__input form__input--area" id="field-comment" name="comment" rows="4" placeholder="Опишите задачу"></textarea>
+            </div>
+
+            <label class="form__checkbox">
+              <input class="form__checkbox-input" type="checkbox" name="agreement" required>
+              <span class="form__checkbox-box" aria-hidden="true"></span>
+              <span class="form__checkbox-text">Согласен на обработку персональных данных</span>
+            </label>
+
+            <button class="btn btn--primary btn--full form__submit" type="submit">Отправить</button>
+            <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a class="footer__logo" href="#top" aria-label="Drupal-coder — на главную">
+          <img src="img/drupal-coder.svg" alt="Drupal-coder" width="160" height="32" loading="lazy">
+        </a>
+        <p class="footer__tagline">Поддержка и разработка сайтов на Drupal</p>
+      </div>
+
+      <ul class="footer__socials">
+        <li>
+          <a class="footer__social" href="https://vk.com" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M13.2 17.1c-4.7 0-7.4-3.2-7.5-8.6h2.4c.1 3.9 1.8 5.6 3.2 5.9V8.5h2.2v3.4c1.3-.1 2.7-1.7 3.2-3.4h2.2c-.4 2.1-1.9 3.7-3 4.3 1.1.5 2.9 1.9 3.6 4.3h-2.5c-.5-1.6-1.8-2.9-3.5-3.1v3.1h-.3Z"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="footer__social" href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M21.8 5.1 19 18.3c-.2 1-.8 1.2-1.6.8l-4.4-3.2-2.1 2c-.2.2-.4.4-.9.4l.3-4.5 8.2-7.4c.4-.3-.1-.5-.6-.2l-10.1 6.4-4.3-1.3c-.9-.3-.9-.9.2-1.4l16.8-6.5c.8-.3 1.5.2 1.3 1.7Z"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="footer__social" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M23 12.3c0-2.3-.2-3.9-.5-5.1-.3-.9-1-1.6-1.9-1.9-1.2-.3-3.7-.5-8.6-.5s-7.4.2-8.6.5c-.9.3-1.6 1-1.9 1.9-.3 1.2-.5 2.8-.5 5.1s.2 3.9.5 5.1c.3.9 1 1.6 1.9 1.9 1.2.3 3.7.5 8.6.5s7.4-.2 8.6-.5c.9-.3 1.6-1 1.9-1.9.3-1.2.5-2.8.5-5.1ZM9.7 15.5v-6.4l5.7 3.2-5.7 3.2Z"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+
+      <p class="footer__legal">© 2026 Drupal-coder. Учебный проект.</p>
+      <p class="footer__text">Материалы сайта используются в учебных целях.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
