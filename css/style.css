@@ -194,6 +194,19 @@ ol {
   height: auto;
 }
 
+.header__phone {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #d9e2ff;
+  white-space: nowrap;
+}
+
+.header__phone:hover,
+.header__phone:focus-visible {
+  color: var(--accent);
+}
+
 .nav {
   display: none;
 }
@@ -279,7 +292,7 @@ ol {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.05em;
-  color: #fff;
+  color: #d9e2ff;
   text-align: left;
   text-transform: uppercase;
 }
@@ -1640,7 +1653,7 @@ ol {
     font-size: 10.5px;
     font-weight: 600;
     letter-spacing: 0.05em;
-    color: rgba(255, 255, 255, 0.86);
+    color: #d9e2ff;
     text-transform: uppercase;
     white-space: nowrap;
     transition: color 0.2s ease;
@@ -1651,8 +1664,9 @@ ol {
     color: #fff;
   }
 
-  .nav__item--active > .nav__link {
-    color: #fff;
+  .nav__item--active > .nav__link,
+  .nav__link.is-active {
+    color: var(--accent);
   }
 
   .nav__item--active > .nav__link::after {
