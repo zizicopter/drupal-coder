@@ -62,6 +62,8 @@
 
       <a class="header__phone" href="tel:88002222673">8&nbsp;800&nbsp;222&#8209;26&#8209;73</a>
 
+      <button class="header__cta btn btn--primary" type="button" data-popup-open>Связь с нами</button>
+
       <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
         <span class="burger__line"></span>
         <span class="burger__line"></span>
@@ -471,19 +473,10 @@
             <p class="member__role">DevOps-инженер</p>
           </article>
 
-          <article class="member">
-            <div class="member__photo-wrap">
-              <div class="member__photo member__photo--placeholder" aria-hidden="true">
-                <span>ЕК</span>
-              </div>
-            </div>
-            <h3 class="member__name">Екатерина</h3>
-            <p class="member__role">тестировщик</p>
-          </article>
         </div>
 
         <div class="team__cta">
-          <a class="btn btn--outline-dark" href="#contacts">Связаться с нами</a>
+          <button class="btn btn--outline-dark" type="button" data-popup-open>Связь с нами</button>
         </div>
       </div>
     </section>
@@ -820,6 +813,12 @@
     </div>
   </footer>
 
+  <div id="popup-app"></div>
+
+  <script src="vendor/vue.global.js" defer></script>
+  <script src="vendor/vuex.global.js" defer></script>
+  <script src="vendor/anime.min.js" defer></script>
+  <script src="js/popup.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

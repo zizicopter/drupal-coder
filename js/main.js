@@ -1,13 +1,15 @@
 /* Drupal-coder интерактив лендинга
    поведение шапки при прокрутке
-   мобильное меню и подменю
-   выпадающие меню на десктопе
+   мобильное меню и подменю с анимацией anime.js
+   выпадающие меню на десктопе с CSS-переходами
    аккордеон FAQ
    слайдер отзывов
-   валидация формы заявки */
+   валидация и отправка формы заявки через fetch */
 
 (function () {
   "use strict";
+
+  var FORM_ENDPOINT = "data/form-response.json";
 
   var qs = function (selector, scope) {
     return (scope || document).querySelector(selector);
@@ -59,7 +61,46 @@
   var mobileMenu = qs("#mobile-menu");
   var menuOpen = false;
 
+  function animateMobileMenu(open) {
+    if (!window.anime || !mobileMenu) {
+      return;
+    }
+
+    var items = qsa(".mnav__item, .mobile-menu__bottom", mobileMenu);
+    window.anime.remove(items);
+
+    if (open) {
+      window.anime({
+        targets: items,
+        opacity: [0, 1],
+        translateY: [18, 0],
+        delay: window.anime.stagger(45, { start: 60 }),
+        duration: 260,
+        easing: "easeOutCubic"
+      });
+    } else {
+      window.anime({
+        targets: items,
+        opacity: 0,
+        translateY: -8,
+        delay: window.anime.stagger(15),
+        duration: 160,
+        easing: "easeInQuad",
+        complete: function () {
+          items.forEach(function (item) {
+            item.style.opacity = "";
+            item.style.transform = "";
+          });
+        }
+      });
+    }
+  }
+
   function setMenu(open) {
+    if (menuOpen === open) {
+      return;
+    }
+
     menuOpen = open;
 
     burger.classList.toggle("is-active", open);
@@ -70,6 +111,7 @@
     mobileMenu.inert = !open;
 
     document.body.classList.toggle("menu-open", open);
+    animateMobileMenu(open);
 
     if (open) {
       header.classList.add("is-scrolled");
@@ -306,6 +348,8 @@
       return valid;
     };
 
+    var submitButton = qs(".form__submit", form);
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
@@ -315,14 +359,38 @@
         return;
       }
 
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.classList.add("is-loading");
+      }
+
       status.classList.remove("is-error");
-      status.textContent = "Спасибо! Заявка отправлена — менеджер свяжется с вами в ближайшее время.";
+      status.textContent = "Отправляем заявку...";
 
-      qsa(".is-invalid", form).forEach(function (field) {
-        field.classList.remove("is-invalid");
-      });
+      fetch(FORM_ENDPOINT, { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
 
-      form.reset();
+          status.textContent = "Спасибо! Заявка отправлена — менеджер свяжется с вами в ближайшее время.";
+
+          qsa(".is-invalid", form).forEach(function (field) {
+            field.classList.remove("is-invalid");
+          });
+
+          form.reset();
+        })
+        .catch(function () {
+          status.classList.add("is-error");
+          status.textContent = "Не удалось отправить форму. Пожалуйста, отправьте ее еще раз.";
+        })
+        .then(function () {
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.classList.remove("is-loading");
+          }
+        });
     });
 
     form.addEventListener("input", function (event) {
